@@ -2,7 +2,7 @@ import os
 from pathlib import Path
 import time
 
-def analyze_all_files(output_folder="ocr_output_old_2"):
+def analyze_all_files(output_folder="ocr_output"):
     """วิเคราะห์ไฟล์ทั้งหมดและจัดกลุ่ม"""
     print(f"🔍 วิเคราะห์ไฟล์ทั้งหมดใน: {output_folder}")
     print("=" * 70)
@@ -124,7 +124,7 @@ def show_samples(file_categories, category, limit=5):
     print("-" * 70)
     
     for i, (file_path, size) in enumerate(file_categories[category][:limit], 1):
-        rel_path = os.path.relpath(file_path, "ocr_output_old_2")
+        rel_path = os.path.relpath(file_path, "ocr_output")
         print(f"{i}. {rel_path}")
         print(f"   ขนาด: {size} ตัวอักษร")
         
@@ -141,7 +141,7 @@ def show_samples(file_categories, category, limit=5):
             pass
         print()
 
-def export_problem_files(file_categories, output_folder="ocr_output_old_2"):
+def export_problem_files(file_categories, output_folder="ocr_output"):
     """ส่งออกรายชื่อไฟล์ที่มีปัญหา"""
     print("\n💾 ส่งออกรายชื่อไฟล์ที่มีปัญหา...")
     
@@ -209,7 +209,7 @@ def main():
     print("=" * 70)
     
     # 1. วิเคราะห์ไฟล์ทั้งหมด
-    file_categories = analyze_all_files("ocr_output_old_2")
+    file_categories = analyze_all_files("ocr_output")
     
     if not file_categories:
         return

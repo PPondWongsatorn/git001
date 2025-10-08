@@ -171,10 +171,7 @@ def ocr_pdf_page_by_page_limited(pdf_path, num_pages):
     return "\n".join(ocr_results)
 
 def ocr_bulk_process_parallel(source_folder="downloads_old", output_folder="ocr_output", max_workers=3, force_reprocess=False):
-    """
-    OCR ไฟล์ทั้งหมดในโฟลเดอร์ downloads_old แบบ parallel processing
-    force_reprocess: ถ้าเป็น True จะ OCR ใหม่แม้ไฟล์ output มีอยู่แล้ว
-    """
+
     if not os.path.exists(source_folder):
         print(f"❌ ไม่พบโฟลเดอร์: {source_folder}")
         return
